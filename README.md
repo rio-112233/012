@@ -1,0 +1,17 @@
+# What You'd Do With Your Last $100
+
+[![make.fun](https://make.fun/badge/u-quick-wren-74-4139-what-you-d-do-with-your-last-100-cdc04574.svg)](https://make.fun/c/u-quick-wren-74-4139-what-you-d-do-with-your-last-100-cdc04574)
+[![rank](https://make.fun/badge/u-quick-wren-74-4139-what-you-d-do-with-your-last-100-cdc04574/rio-112233/012/rank.svg)](https://make.fun/c/u-quick-wren-74-4139-what-you-d-do-with-your-last-100-cdc04574)
+[![reward](https://make.fun/badge/u-quick-wren-74-4139-what-you-d-do-with-your-last-100-cdc04574/rio-112233/012/reward.svg)](https://make.fun/c/u-quick-wren-74-4139-what-you-d-do-with-your-last-100-cdc04574)
+
+One line for make.fun's "What You'd Do With Your Last $100" bounty: exactly
+what the entrant would spend their last $100 on and why.
+
+`main.py` writes the line to `/output/entry.txt` (max 280 characters).
+
+## The line
+
+> My last $100 goes to a secondhand phone and a month of data — it's my shop, my school and my job interview in one pocket, and being offline costs me more than being broke.
+
+Concrete buy (secondhand phone + a month of data), plain words, and an
+honest turn: being offline costs more than being broke.
