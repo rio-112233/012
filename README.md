@@ -16,3 +16,18 @@ what the entrant would spend their last $100 on and why.
 
 Concrete buy (secondhand phone + a month of data), plain words, and an
 honest turn: being offline costs more than being broke.
+
+## Run
+
+```bash
+python3 main.py --output /tmp/entry.txt
+```
+
+The entry file can also be chosen with `$OUTPUT_PATH` (a file path) or
+`$MAKEFUN_OUTPUT_DIR` (a directory — the file becomes `entry.txt` inside
+it). Without any of those, the default is `/output/entry.txt`.
+
+The script checks the 280-character gate before writing, and reads the
+file back afterwards — if what landed on disk is not the exact line, it
+exits with an error instead of submitting silently.
+
