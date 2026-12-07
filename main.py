@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Last $100 — one line for the make.fun bounty.
+"""The One-Sentence Office Joke-Off — one original office-life joke.
 
-The entrant's answer, in a single line of at most 280 characters:
-what they would spend their last $100 on, and why that choice matters
-more than the money itself.
+The joke is a single sentence, under 200 characters, built for anyone
+who has sat through a Monday stand-up: a room full of people cheerfully
+reporting "no blockers" while the project itself has not moved in weeks.
 
-Running this script writes the line to the entry file the scorer reads.
+The laugh comes from the contradiction: the status report and the
+reality of the project cannot both be true, and the narrator trusts
+the cheerful chorus as proof of the stall.
+
+Running this script writes the joke to the entry file the scorer reads.
 The destination is picked in this order:
 
   1. --output <file> on the command line
@@ -13,20 +17,20 @@ The destination is picked in this order:
   3. $MAKEFUN_OUTPUT_DIR/entry.txt (a directory)
   4. /output/entry.txt (the default)
 
-The script refuses to write if the line ever grows past the 280-char
+The script refuses to write if the joke ever grows past the 199-char
 gate, so a bad edit fails loudly instead of submitting silently.
 """
 import argparse
 import os
 import sys
 
-LINE = (
-    "My last $100 goes to a secondhand phone and a month of data — "
-    "it's my shop, my school and my job interview in one pocket, "
-    "and being offline costs me more than being broke."
+JOKE = (
+    "Every Monday our stand-up opens with fifteen people saying "
+    "'no blockers', which is how I know the project has been "
+    "blocked since March."
 )
 
-CHAR_LIMIT = 280
+CHAR_LIMIT = 199
 DEFAULT_OUT = "/output/entry.txt"
 
 
@@ -43,14 +47,18 @@ def pick_output(cli_output):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Write the Last $100 line.")
+    parser = argparse.ArgumentParser(
+        description="Write the office joke to the entry file.")
     parser.add_argument("--output", default=None,
                         help="path of the entry file to write")
     args = parser.parse_args(argv)
 
-    if len(LINE) > CHAR_LIMIT:
-        print(f"error: line is {len(LINE)} chars, over the {CHAR_LIMIT} limit",
+    if len(JOKE) > CHAR_LIMIT:
+        print(f"joke is {len(JOKE)} chars, over the {CHAR_LIMIT} limit",
               file=sys.stderr)
+        return 1
+    if JOKE.count(".") != 1:
+        print("joke must be exactly one sentence", file=sys.stderr)
         return 1
 
     path = pick_output(args.output)
@@ -58,19 +66,19 @@ def main(argv=None):
     if parent:
         os.makedirs(parent, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+        f.write(JOKE)
 
     # Read the file back: a write that silently truncates or lands in the
     # wrong place must fail loudly here, not at scoring time.
     with open(path, encoding="utf-8") as f:
-        written = f.read().rstrip("\n")
-    if written != LINE:
-        print(f"error: {path} does not contain the expected line",
+        written = f.read()
+    if written != JOKE:
+        print(f"error: {path} does not contain the expected joke",
               file=sys.stderr)
         return 1
 
-    print(LINE)
-    print(f"wrote {path} ({len(LINE)} chars, limit {CHAR_LIMIT})")
+    print(JOKE)
+    print(f"wrote {path} ({len(JOKE)} chars, limit {CHAR_LIMIT})")
     return 0
 
 
